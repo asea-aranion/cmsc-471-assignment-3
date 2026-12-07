@@ -1,0 +1,215 @@
+:root {
+    color-scheme: light;
+    --background: #ffffff;
+    --background-2: #f3f3f3;
+    --text: #191919;
+    --text-2: #666666;
+    --rule: #dddddd;
+
+    --c-B: #257de0;
+    --c-T: #f47230;
+    --c-C: #00b894;
+    --c-V: #8c8c8c;
+    --c-X: #c8c8c8; /* exhausted */
+    --c-O: #5e5e5e; /* overvote */
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family:
+        "Avenir",
+        system-ui,
+        -apple-system,
+        "Segoe UI",
+        sans-serif;
+    font-size: 16px;
+}
+main {
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 14px 20px 40px;
+    text-align: center;
+}
+h1 {
+    font-size: 22px;
+    margin: 0 0 2px;
+}
+h2 {
+    font-size: 15px;
+    margin: 0;
+}
+.para {
+    color: var(--text);
+    margin: 10px auto;
+    max-width: 500px;
+}
+.hint {
+    color: var(--text-2);
+    font-size: 13px;
+}
+
+.controls {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: var(--background);
+    display: flex;
+    gap: 8px 24px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 10px;
+}
+.controls > div {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+.controls button {
+    font: inherit;
+    padding: 3px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid var(--rule);
+    background: var(--background);
+    color: var(--text);
+}
+.controls button[aria-pressed="true"] {
+    background: var(--text);
+    color: var(--background);
+    border-color: var(--text);
+}
+
+.round-notes {
+    display: grid;
+    max-width: 760px;
+    margin: 0 auto 14px;
+    text-align: left;
+}
+.round-note {
+    grid-area: 1 / 1;
+    visibility: hidden;
+}
+.round-note.active {
+    visibility: visible;
+}
+.round-note h3 {
+    font-size: 15px;
+    margin: 0 0 4px;
+}
+.round-note p {
+    margin: 0 0 6px;
+    line-height: 1.45;
+}
+.selection {
+    font-size: 13px;
+}
+
+.viz {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 28px;
+    min-height: 420px;
+}
+
+.panel {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.panel-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 6px;
+}
+.stage {
+    position: relative;
+    flex: 1;
+    min-height: 0;
+}
+.stage canvas,
+.stage svg.overlay {
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+.stage svg.overlay .rowlabel,
+.stage svg.overlay .majority {
+    pointer-events: none;
+}
+
+.legend {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    color: var(--text-2);
+}
+.legend span::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 5px;
+    background: var(--sw);
+    vertical-align: -1px;
+}
+
+svg text {
+    fill: var(--text);
+    font-size: 12px;
+}
+svg text.muted,
+svg tspan.muted {
+    fill: var(--text-2);
+}
+svg .strong {
+    font-weight: 600;
+}
+svg text.halo {
+    paint-order: stroke;
+    stroke: var(--background);
+    stroke-width: 3px;
+    stroke-linejoin: round;
+}
+#sankey .link,
+#sankey .node {
+    cursor: pointer;
+}
+#sankey .head {
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.notes-head {
+    margin-top: 50px;
+    text-align: left;
+}
+#notes {
+    text-align: left;
+}
+
+.tooltip {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 8px 10px;
+    font-size: 13px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+    max-width: 300px;
+    display: none;
+}
+.tooltip b {
+    font-weight: 600;
+}

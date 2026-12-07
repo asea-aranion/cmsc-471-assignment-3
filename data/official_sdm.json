@@ -1,0 +1,41 @@
+{
+    "source": "RCV Detailed Report, State of Alaska, 2026 General Election, Senate District M, Official results (tabulated 11/23/2026). Transcribed from RCV-SenM.pdf.",
+    "rules": {
+        "method": "IRV, single elimination",
+        "threshold": "Continuing ballots per round",
+        "unresolved_write_ins": "excluded",
+        "overvote": "ballot stops at an overvoted ranking",
+        "skipped_rankings": "exhausted on two or more consecutive ranks skipped"
+    },
+    "rounds": [
+        {
+            "round": 1,
+            "votes": { "V": 914, "B": 5177, "T": 5248, "C": 4621 },
+            "continuing": 15960,
+            "blanks": 647,
+            "exhausted": 0,
+            "overvotes": 10,
+            "eliminated": "V",
+            "transfers": { "B": 436, "T": 98, "C": 51, "X": 328, "O": 1 }
+        },
+        {
+            "round": 2,
+            "votes": { "V": 0, "B": 5613, "T": 5346, "C": 4672 },
+            "continuing": 15631,
+            "blanks": 647,
+            "exhausted": 328,
+            "overvotes": 11,
+            "eliminated": "C",
+            "transfers": { "B": 696, "T": 496, "X": 3479, "O": 1 }
+        },
+        {
+            "round": 3,
+            "votes": { "V": 0, "B": 6309, "T": 5842, "C": 0 },
+            "continuing": 12151,
+            "blanks": 647,
+            "exhausted": 3807,
+            "overvotes": 12,
+            "elected": "B"
+        }
+    ]
+}

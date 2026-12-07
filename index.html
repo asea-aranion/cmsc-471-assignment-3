@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>How does ranked-choice voting work?</title>
+        <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+        <script src="https://cdn.jsdelivr.net/npm/d3-sankey@0.12"></script>
+        <link rel="stylesheet" href="css/styles.css" />
+    </head>
+    <body>
+        <main>
+            <header>
+                <h1>How does ranked-choice voting work?</h1>
+                <p class="para">
+                    This data comes from Alaska State Senate District M in the
+                    November 2026 midterm election. Unlike most of the U.S.,
+                    Alaska uses <b>ranked-choice voting</b> to elect a winning
+                    candidate.
+                </p>
+                <p class="para">
+                    Each voter is asked to rank the candidates in the race, from
+                    their top choice to their last, or to the point where they
+                    don't care who wins and leave the rest of the ranks blank.
+                </p>
+                <p class="para">
+                    At the start of vote tabulation, the candidate with the
+                    least first-choice votes is eliminated. All ballots who did
+                    rank that candidate first are redistributed to their second
+                    choice. If such a ballot has no one else ranked, it is
+                    exhausted and won't be counted anymore.
+                </p>
+                <p class="para">
+                    The process repeats until a majority of the ballots are
+                    assigned to one winner.
+                </p>
+            </header>
+
+            <div class="controls">
+                <div role="group" aria-label="Round">
+                    <span>Round</span>
+                    <button data-round="0">1</button
+                    ><button data-round="1">2</button
+                    ><button data-round="2">3</button>
+                    <button id="play">▶ Play</button>
+                </div>
+                <div class="selection">
+                    <span id="sel-status" class="hint"
+                        >Hover over dots or flows to highlight ballots in both
+                        charts; click to keep them highlighted.</span
+                    >
+                    <button id="sel-clear" hidden>Clear</button>
+                </div>
+            </div>
+
+            <!-- One description per round. Only the current round's is shown;
+                 the box is as tall as the longest one, so the charts don't jump. -->
+            <div class="round-notes" id="round-notes">
+                <div class="round-note" data-round="0">
+                    <h3>Round 1: first choices</h3>
+                    <p>
+                        At first, every ballot counts for its first choice. No
+                        one has an outright majority, so we must eliminate a
+                        candidate and continue. Vrvilo is eliminated.
+                    </p>
+                </div>
+                <div class="round-note" data-round="1">
+                    <h3>Round 2: reassignment</h3>
+                    <p>
+                        Ballots that put Vrvilo first move to their next choice,
+                        or are exhausted if they ranked no one else. There is
+                        still no majority, so we eliminate again. Chesbro is
+                        eliminated.
+                    </p>
+                </div>
+                <div class="round-note" data-round="2">
+                    <h3>Round 3: Berry wins</h3>
+                    <p>
+                        Chesbro's ballots move to Berry or Tilton, or are
+                        exhausted. Berry now holds a majority of the ballots
+                        still counting and wins.
+                    </p>
+                </div>
+            </div>
+
+            <div class="viz" id="viz">
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Every ballot</h2>
+                        <div class="legend" id="legend-dots"></div>
+                    </div>
+                    <div class="stage" id="dots">
+                        <canvas></canvas><svg class="overlay"></svg>
+                    </div>
+                </section>
+                <section class="panel">
+                    <div class="panel-head">
+                        <h2>Round by round</h2>
+                        <span class="hint"
+                            >Click a round heading to jump to that round</span
+                        >
+                    </div>
+                    <div class="stage" id="sankey"></div>
+                </section>
+            </div>
+
+            <h2 class="notes-head">Notes on the data</h2>
+            <p class="caption" id="notes"></p>
+        </main>
+        <div class="tooltip" id="tip"></div>
+
+        <script src="js/script.js"></script>
+    </body>
+</html>
